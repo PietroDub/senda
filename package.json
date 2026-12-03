@@ -1,0 +1,23 @@
+{
+  "name": "senda",
+  "version": "0.1.0",
+  "private": true,
+  "engines": {
+    "node": ">=24.15.0"
+  },
+  "scripts": {
+    "install:all": "npm install && npm install --prefix apps/api && npm install --prefix apps/web",
+    "format": "prettier --write \"apps/api/src/**/*.ts\" \"apps/api/prisma/**/*.ts\" \"apps/web/**/*.{ts,tsx,css}\" \"*.{json,yml}\"",
+    "dev": "concurrently -n API,WEB -c cyan,magenta \"npm:dev:api\" \"npm:dev:web\"",
+    "dev:api": "npm --prefix apps/api run start:dev",
+    "dev:web": "npm --prefix apps/web run dev",
+    "build": "npm --prefix apps/api run build && npm --prefix apps/web run build",
+    "db:generate": "npm --prefix apps/api run prisma:generate",
+    "db:push": "npm --prefix apps/api run prisma:push",
+    "db:seed": "npm --prefix apps/api run prisma:seed"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.1",
+    "prettier": "3.6.2"
+  }
+}

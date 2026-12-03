@@ -1,0 +1,111 @@
+services:
+  mongo:
+    build:
+      context: .
+      dockerfile: apps/mongo/Dockerfile
+    restart: unless-stopped
+    command: ['mongod', '--replSet', 'rs0', '--bind_ip_all', '--keyFile', '/etc/mongo-keyfile']
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: ${MONGODB_ROOT_USERNAME:-root}
+      MONGO_INITDB_ROOT_PASSWORD: ${MONGODB_ROOT_PASSWORD:-change-this-local-password}
+      MONGO_INITDB_DATABASE: senda
+    ports:
+      - '127.0.0.1:27017:27017'
+    volumes:
+      - mongo_data:/data/db
+    healthcheck:
+      test:
+        [
+          'CMD-SHELL',
+          'mongosh --quiet --username "$$MONGO_INITDB_ROOT_USERNAME" --password "$$MONGO_INITDB_ROOT_PASSWORD" --authenticationDatabase admin --eval "db.adminCommand(''ping'').ok" | grep -q 1',
+        ]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  mongo-init:
+    image: mongo:8.0
+    restart: 'no'
+    depends_on:
+      mongo:
+        condition: service_healthy
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: ${MONGODB_ROOT_USERNAME:-root}
+      MONGO_INITDB_ROOT_PASSWORD: ${MONGODB_ROOT_PASSWORD:-change-this-local-password}
+      MONGODB_APP_PASSWORD: ${MONGODB_APP_PASSWORD:-senda_dev_only}
+    entrypoint: ['/bin/bash', '-lc']
+    command: >-
+      set -e;
+      mongosh --quiet --host mongo --username "$$MONGO_INITDB_ROOT_USERNAME" --password "$$MONGO_INITDB_ROOT_PASSWORD" --authenticationDatabase admin --eval "try { rs.status().ok } catch (e) { rs.initiate({_id: 'rs0', members: [{_id: 0, host: 'mongo:27017'}]}); 1 }";
+      until mongosh --quiet --host mongo --username "$$MONGO_INITDB_ROOT_USERNAME" --password "$$MONGO_INITDB_ROOT_PASSWORD" --authenticationDatabase admin --eval "rs.status().ok" | grep -q 1; do sleep 2; done;
+      mongosh --quiet --host mongo --username "$$MONGO_INITDB_ROOT_USERNAME" --password "$$MONGO_INITDB_ROOT_PASSWORD" --authenticationDatabase admin senda --eval "if (!db.getUser('senda')) db.createUser({user: 'senda', pwd: '$${MONGODB_APP_PASSWORD}', roles: [{role: 'readWrite', db: 'senda'}]})"
+
+  api-init:
+    build:
+      context: .
+      dockerfile: apps/api/Dockerfile
+      target: build
+    restart: 'no'
+    environment:
+      DATABASE_URL: mongodb://senda:${MONGODB_APP_PASSWORD:-senda_dev_only}@mongo:27017/senda?authSource=senda&replicaSet=rs0
+      SEED_ADMIN_NAME: ${SEED_ADMIN_NAME:-Administradora}
+      SEED_ADMIN_EMAIL: ${SEED_ADMIN_EMAIL:-admin@senda.local}
+      SEED_ADMIN_PASSWORD: ${SEED_ADMIN_PASSWORD:-change-this-password}
+    command: ['./node_modules/.bin/prisma', 'db', 'push']
+    depends_on:
+      mongo-init:
+        condition: service_completed_successfully
+
+  api:
+    build:
+      context: .
+      dockerfile: apps/api/Dockerfile
+    restart: unless-stopped
+    environment:
+      NODE_ENV: production
+      PORT: 3333
+      DATABASE_URL: mongodb://senda:${MONGODB_APP_PASSWORD:-senda_dev_only}@mongo:27017/senda?authSource=senda&replicaSet=rs0
+      JWT_SECRET: ${JWT_SECRET:-replace-this-with-at-least-32-random-characters}
+      PATIENT_DATA_KEY: ${PATIENT_DATA_KEY:-}
+      JWT_EXPIRES_IN_SECONDS: ${JWT_EXPIRES_IN_SECONDS:-28800}
+    ports:
+      - '127.0.0.1:${API_PORT:-3333}:3333'
+    depends_on:
+      mongo:
+        condition: service_healthy
+      mongo-init:
+        condition: service_completed_successfully
+      api-init:
+        condition: service_completed_successfully
+    healthcheck:
+      test:
+        [
+          'CMD',
+          'node',
+          '-e',
+          "fetch('http://127.0.0.1:3333/api/v1/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))",
+        ]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  web:
+    build:
+      context: .
+      dockerfile: apps/web/Dockerfile
+      args:
+        NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:-http://localhost:3333}
+    restart: unless-stopped
+    environment:
+      NODE_ENV: production
+      PORT: 3000
+      API_INTERNAL_URL: http://api:3333
+      JWT_EXPIRES_IN_SECONDS: ${JWT_EXPIRES_IN_SECONDS:-28800}
+    ports:
+      - '127.0.0.1:${WEB_PORT:-3000}:3000'
+    depends_on:
+      api:
+        condition: service_healthy
+
+volumes:
+  mongo_data:
