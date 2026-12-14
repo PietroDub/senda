@@ -22,21 +22,21 @@ export default async function SessionsPage() {
       <AppSidebar userName={user.name} active="sessions" />
       <section className="workspace-main">
         <header className="dashboard-top">
-          <span>SENDA&nbsp; / &nbsp;SESSÕES</span>
+          <span>BORNELLO&nbsp; / &nbsp;CONSULTAS</span>
           <div>
             <span className="top-dot" /> AGENDA PRIVADA
           </div>
         </header>
         <div className="workspace-content">
           <span className="eyebrow">
-            <span className="eyebrow-line" /> SUA AGENDA, NO SEU TEMPO
+            <span className="eyebrow-line" /> AGENDA DE ATENDIMENTOS
           </span>
           <div className="workspace-title-row">
             <div>
               <h1>
-                Sessões<span className="brand-dot">.</span>
+                Consultas<span className="brand-dot">.</span>
               </h1>
-              <p>Horários claros deixam mais espaço para o encontro.</p>
+              <p>Acompanhe os horários e as respostas dos pacientes.</p>
             </div>
             <span className="page-index">
               02 <i>/</i> 02
@@ -47,7 +47,7 @@ export default async function SessionsPage() {
             <span>
               AGENDA VISÍVEL SOMENTE PARA VOCÊ <i>✳</i>
             </span>
-            <span>LEMBRETES VÊM NA PRÓXIMA ETAPA.</span>
+            <span>LEMBRETES ENVIADOS 24H ANTES.</span>
           </footer>
         </div>
       </section>

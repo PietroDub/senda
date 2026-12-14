@@ -23,7 +23,7 @@ import { AuthController } from './auth.controller';
   ],
   controllers: [AuthController],
   providers: [AuthService, JwtMiddleware],
-  exports: [AuthService, JwtMiddleware],
+  exports: [JwtModule, AuthService, JwtMiddleware],
 })
 export class AuthModule implements NestModule {
   configure(consumer: MiddlewareConsumer) {

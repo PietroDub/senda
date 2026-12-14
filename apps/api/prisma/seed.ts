@@ -4,7 +4,7 @@ import { hash } from 'bcryptjs';
 
 const prisma = new PrismaClient();
 async function main() {
-  const email = (process.env.SEED_ADMIN_EMAIL ?? 'admin@senda.local').toLowerCase().trim();
+  const email = (process.env.SEED_ADMIN_EMAIL ?? 'admin@clinicabornello.local').toLowerCase().trim();
   const password = process.env.SEED_ADMIN_PASSWORD ?? 'change-this-password';
   if (password === 'change-this-password')
     console.warn('Defina SEED_ADMIN_PASSWORD para uma senha local própria.');

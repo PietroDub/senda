@@ -8,6 +8,6 @@ export class HealthController {
   @Get()
   async check() {
     await this.prisma.$runCommandRaw({ ping: 1 });
-    return { status: 'ok', service: 'senda-api' };
+    return { status: 'ok', service: 'bornello-api' };
   }
 }

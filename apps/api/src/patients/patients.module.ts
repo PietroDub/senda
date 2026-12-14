@@ -7,7 +7,7 @@ import { PatientsService } from './patients.service';
 @Module({
   imports: [AuthModule],
   controllers: [PatientsController],
-  providers: [PatientsService],
+  providers: [PatientsService, JwtMiddleware],
   exports: [PatientsService],
 })
 export class PatientsModule implements NestModule {

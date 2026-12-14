@@ -87,3 +87,15 @@ export const sessionsApi = {
   delete: (id: string) =>
     browserRequest<{ ok: true }>(`sessions/${encodeURIComponent(id)}`, { method: 'DELETE' }),
 };
+
+export const sessionActionsApi = {
+  preview: (token: string) =>
+    browserRequest<{ action: string; title: string; message: string }>(
+      `session-actions/${encodeURIComponent(token)}`,
+    ),
+  respond: (token: string) =>
+    browserRequest<{ status: SessionStatus; message: string }>(
+      `session-actions/${encodeURIComponent(token)}`,
+      { method: 'POST' },
+    ),
+};

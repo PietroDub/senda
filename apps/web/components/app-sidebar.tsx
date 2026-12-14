@@ -4,12 +4,12 @@ export function AppSidebar({ userName, active }: { userName: string; active: str
   return (
     <aside className="sidebar">
       <a className="brand" href="/">
-        <span className="brand-mark">s</span>
+        <span className="brand-mark">B</span>
         <span>
-          senda<span className="brand-dot">.</span>
+          Bornello<span className="brand-dot">.</span>
         </span>
       </a>
-      <span className="sidebar-label">SEU ESPAÇO</span>
+      <span className="sidebar-label">CLÍNICA BORNELLO</span>
       <a className={`nav-item ${active === 'dashboard' ? 'active' : ''}`} href="/dashboard">
         <span>◫</span> Visão geral {active === 'dashboard' && <i />}
       </a>
@@ -17,7 +17,7 @@ export function AppSidebar({ userName, active }: { userName: string; active: str
         <span>◉</span> Pacientes {active === 'patients' && <i />}
       </a>
       <a className={`nav-item ${active === 'sessions' ? 'active' : ''}`} href="/sessions">
-        <span>◷</span> Sessões {active === 'sessions' && <i />}
+        <span>◷</span> Consultas {active === 'sessions' && <i />}
       </a>
       <div className="sidebar-bottom">
         <div className="sidebar-status">
@@ -27,7 +27,7 @@ export function AppSidebar({ userName, active }: { userName: string; active: str
           <span className="avatar">{userName?.[0] ?? 'P'}</span>
           <span>
             <strong>{userName}</strong>
-            <small>Profissional</small>
+            <small>Acesso profissional</small>
           </span>
           <LogoutButton />
         </div>

@@ -4,30 +4,30 @@ export default function LoginPage() {
     <main className="login-shell">
       <section className="login-story">
         <a className="brand" href="/">
-          <span className="brand-mark">s</span>
+          <span className="brand-mark">B</span>
           <span>
-            senda<span className="brand-dot">.</span>
+            Bornello<span className="brand-dot">.</span>
           </span>
         </a>
         <div className="story-copy">
           <span className="eyebrow">
-            <span className="eyebrow-line" /> CUIDADO QUE ACOMPANHA
+            <span className="eyebrow-line" /> CLÍNICA BORNELLO
           </span>
           <h1>
-            Seu tempo de
+            Consultas mais
             <br />
-            cuidar começa
+            simples, cuidado
             <br />
-            <em>por aqui.</em>
+            <em>em primeiro lugar.</em>
           </h1>
-          <p>Uma rotina mais leve começa com pequenos caminhos bem traçados.</p>
+          <p>Odontologia e psicologia com uma agenda clara para profissionais e pacientes.</p>
         </div>
         <div className="story-note">
           <span className="note-icon">✳</span>
           <span>
-            Feito para quem cuida
+            Feito para a Clínica Bornello
             <br />
-            <strong>e também merece cuidado.</strong>
+            <strong>organizar cada atendimento.</strong>
           </span>
         </div>
         <div className="story-orbit orbit-one" />
@@ -36,24 +36,24 @@ export default function LoginPage() {
       </section>
       <section className="login-panel">
         <div className="mobile-brand">
-          <span className="brand-mark">s</span>
+          <span className="brand-mark">B</span>
           <span>
-            senda<span className="brand-dot">.</span>
+            Bornello<span className="brand-dot">.</span>
           </span>
         </div>
         <div className="login-card">
-          <span className="eyebrow panel-eyebrow">ÁREA PROFISSIONAL</span>
+          <span className="eyebrow panel-eyebrow">CLÍNICA BORNELLO · ACESSO PROFISSIONAL</span>
           <h2>
-            Seu espaço
+            Agenda da clínica
             <br />
-            começa aqui<span className="brand-dot">.</span>
+            em um só lugar<span className="brand-dot">.</span>
           </h2>
-          <p className="login-intro">Entre ou crie seu primeiro acesso.</p>
+          <p className="login-intro">Entre ou configure o primeiro acesso profissional.</p>
           <LoginForm />
           <div className="secure-note">
             <span className="lock-icon">⌑</span>
             <span>
-              Seus dados protegidos com cuidado
+              Dados da clínica protegidos
               <br />
               <small>Conexão privada e acesso seguro</small>
             </span>
@@ -61,7 +61,7 @@ export default function LoginPage() {
           </div>
         </div>
         <footer className="login-footer">
-          <span>© 2026 senda</span>
+          <span>© 2026 Clínica Bornello</span>
           <span>
             PRIVACIDADE EM CADA DETALHE <i>✳</i>
           </span>

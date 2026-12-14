@@ -51,10 +51,10 @@ export function SessionManager({
           : [...current, session]
         ).sort((left, right) => Date.parse(left.scheduledAt) - Date.parse(right.scheduledAt)),
       );
-      setNotice(editingId ? 'Horário atualizado.' : 'Sessão adicionada à agenda.');
+      setNotice(editingId ? 'Consulta atualizada.' : 'Consulta adicionada à agenda.');
       setEditingId(null);
     } catch (cause) {
-      setError(cause instanceof Error ? cause.message : 'Não foi possível salvar a sessão.');
+      setError(cause instanceof Error ? cause.message : 'Não foi possível salvar a consulta.');
     } finally {
       setSaving(false);
     }
@@ -82,15 +82,15 @@ export function SessionManager({
   }
 
   async function remove(session: PatientSession) {
-    if (!window.confirm(`Excluir a sessão de ${session.patient.name}?`)) return;
+    if (!window.confirm(`Excluir a consulta de ${session.patient.name}?`)) return;
     setError('');
     setNotice('');
     try {
       await sessionsApi.delete(session.id);
       setSessions((current) => current.filter((item) => item.id !== session.id));
-      setNotice('Sessão removida da agenda.');
+      setNotice('Consulta removida da agenda.');
     } catch (cause) {
-      setError(cause instanceof Error ? cause.message : 'Não foi possível excluir a sessão.');
+      setError(cause instanceof Error ? cause.message : 'Não foi possível excluir a consulta.');
     }
   }
 
@@ -98,13 +98,13 @@ export function SessionManager({
     <div className="manager-layout">
       <section className="manager-panel patient-form-panel">
         <div className="panel-heading">
-          <span className="panel-kicker">{editingId ? 'AJUSTAR HORÁRIO' : 'NOVO HORÁRIO'}</span>
+          <span className="panel-kicker">{editingId ? 'EDITAR CONSULTA' : 'NOVA CONSULTA'}</span>
           <span className="panel-icon">◷</span>
         </div>
-        <h2>{editingId ? 'Ajuste o encontro.' : 'Reserve um momento.'}</h2>
-        <p>Escolha quem e quando. O restante pode ser ajustado depois.</p>
+        <h2>{editingId ? 'Atualize o agendamento.' : 'Agende um atendimento.'}</h2>
+        <p>Escolha o paciente e o horário. Um lembrete por e-mail é enviado antes da consulta.</p>
         {patients.length === 0 ? (
-          <div className="empty-inline">Cadastre um paciente antes de criar uma sessão.</div>
+          <div className="empty-inline">Cadastre um paciente antes de criar uma consulta.</div>
         ) : (
           <form onSubmit={submit} className="manager-form">
             <label htmlFor="session-patient">Paciente</label>
@@ -139,7 +139,7 @@ export function SessionManager({
               </p>
             )}
             <button className="submit-button manager-submit" type="submit" disabled={saving}>
-              {saving ? 'Salvando…' : editingId ? 'Salvar alterações' : 'Agendar sessão'}{' '}
+              {saving ? 'Salvando…' : editingId ? 'Salvar alterações' : 'Agendar consulta'}{' '}
               <span>↗</span>
             </button>
             {editingId && (
@@ -157,9 +157,9 @@ export function SessionManager({
       <section className="manager-panel records-panel">
         <div className="records-heading">
           <div>
-            <span className="panel-kicker">SEU TEMPO, ORGANIZADO</span>
+            <span className="panel-kicker">AGENDA DA CLÍNICA</span>
             <h2>
-              Sessões <span className="count-pill">{sessions.length}</span>
+              Consultas <span className="count-pill">{sessions.length}</span>
             </h2>
           </div>
           <span className="records-mark">✳</span>
@@ -168,7 +168,7 @@ export function SessionManager({
           <div className="empty-state">
             <span>◷</span>
             <h3>Há espaço para começar.</h3>
-            <p>As próximas sessões vão aparecer aqui, em ordem de horário.</p>
+            <p>Os próximos atendimentos vão aparecer aqui, em ordem de horário.</p>
           </div>
         ) : (
           <div className="record-list session-list">
@@ -198,12 +198,12 @@ export function SessionManager({
                   <button
                     type="button"
                     onClick={() => edit(session)}
-                    aria-label={`Editar sessão de ${session.patient.name}`}
+                    aria-label={`Editar consulta de ${session.patient.name}`}
                   >
                     Editar
                   </button>
                   <select
-                    aria-label={`Status da sessão de ${session.patient.name}`}
+                    aria-label={`Status da consulta de ${session.patient.name}`}
                     value={session.status}
                     onChange={(event) => changeStatus(session, event.target.value as SessionStatus)}
                   >
@@ -217,7 +217,7 @@ export function SessionManager({
                     type="button"
                     className="danger-action"
                     onClick={() => remove(session)}
-                    aria-label={`Excluir sessão de ${session.patient.name}`}
+                    aria-label={`Excluir consulta de ${session.patient.name}`}
                   >
                     Excluir
                   </button>

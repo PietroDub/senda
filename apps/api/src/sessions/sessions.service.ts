@@ -30,6 +30,7 @@ export class SessionsService {
         ownerId,
         patientId: input.patientId,
         scheduledAt: new Date(input.scheduledAt),
+        reminderAt: new Date(new Date(input.scheduledAt).getTime() - 24 * 60 * 60 * 1000),
       },
     });
     return this.present(ownerId, session);
@@ -42,15 +43,32 @@ export class SessionsService {
       where: { id: sessionId },
       data: {
         ...(input.patientId !== undefined && { patientId: input.patientId }),
-        ...(input.scheduledAt !== undefined && { scheduledAt: new Date(input.scheduledAt) }),
+        ...(input.scheduledAt !== undefined && {
+          scheduledAt: new Date(input.scheduledAt),
+          reminderAt: new Date(new Date(input.scheduledAt).getTime() - 24 * 60 * 60 * 1000),
+          reminderSentAt: null,
+          reminderLockAt: null,
+        }),
+        ...(input.patientId !== undefined && { reminderSentAt: null, reminderLockAt: null }),
+        ...(input.status === 'CANCELLED' && { reminderLockAt: null }),
         ...(input.status !== undefined && { status: input.status }),
       },
     });
+    if (input.scheduledAt !== undefined || input.patientId !== undefined) {
+      await this.prisma.sessionActionToken.updateMany({
+        where: { sessionId, usedAt: null, revokedAt: null },
+        data: { revokedAt: new Date() },
+      });
+    }
     return this.present(ownerId, session);
   }
 
   async delete(ownerId: string, sessionId: string) {
     await this.findOwnedSession(ownerId, sessionId);
+    await this.prisma.sessionActionToken.updateMany({
+      where: { sessionId, usedAt: null, revokedAt: null },
+      data: { revokedAt: new Date() },
+    });
     await this.prisma.session.delete({ where: { id: sessionId } });
     return { ok: true };
   }

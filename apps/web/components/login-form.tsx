@@ -21,7 +21,11 @@ export function LoginForm() {
         destination?.startsWith('/') && !destination.startsWith('//') ? destination : '/dashboard',
       );
     } catch (cause) {
-      setError(cause instanceof Error ? cause.message : 'Não foi possível conectar ao serviço. Tente novamente.');
+      setError(
+        cause instanceof Error
+          ? cause.message
+          : 'Não foi possível conectar ao serviço. Tente novamente.',
+      );
     } finally {
       setLoading(false);
     }
@@ -53,7 +57,7 @@ export function LoginForm() {
         <input
           id="email"
           type="email"
-          placeholder="voce@consultorio.com.br"
+          placeholder="voce@clinicabornello.com.br"
           autoComplete="email"
           required
           value={email}
@@ -62,9 +66,6 @@ export function LoginForm() {
       </div>
       <div className="password-heading">
         <label htmlFor="password">Senha</label>
-        {mode === 'login' && (
-          <a href="mailto:suporte@senda.local?subject=Recuperar%20acesso">Esqueceu?</a>
-        )}
       </div>
       <div className="input-wrap">
         <span className="input-icon">♧</span>
@@ -111,7 +112,7 @@ export function LoginForm() {
       </button>
       <p className="form-footnote">
         {mode === 'register'
-          ? 'O cadastro fica disponível somente para a primeira conta deste ambiente.'
+          ? 'O cadastro fica disponível somente para o primeiro acesso profissional.'
           : 'Acesso restrito a profissionais autorizados.'}
       </p>
     </form>

@@ -40,9 +40,27 @@ model Session {
   patientId   String   @db.ObjectId
   scheduledAt DateTime
   status      String   @default("SCHEDULED")
+  reminderAt  DateTime?
+  reminderLockAt DateTime?
+  reminderSentAt DateTime?
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt
 
   @@index([ownerId, scheduledAt])
   @@index([patientId])
+}
+
+model SessionActionToken {
+  id        String    @id @default(auto()) @map("_id") @db.ObjectId
+  ownerId   String    @db.ObjectId
+  sessionId String    @db.ObjectId
+  tokenHash String    @unique
+  action    String
+  expiresAt DateTime
+  usedAt    DateTime?
+  revokedAt DateTime?
+  createdAt DateTime  @default(now())
+
+  @@index([sessionId, expiresAt])
+  @@index([expiresAt])
 }

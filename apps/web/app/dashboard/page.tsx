@@ -20,38 +20,37 @@ export default async function DashboardPage() {
       <AppSidebar userName={user.name} active="dashboard" />
       <section className="dashboard-main">
         <header className="dashboard-top">
-          <span>SEU ESPAÇO, NO SEU TEMPO</span>
+          <span>CLÍNICA BORNELLO</span>
           <div>
             <span className="top-dot" /> DADOS PROTEGIDOS
           </div>
         </header>
         <div className="dashboard-content">
           <span className="eyebrow">
-            <span className="eyebrow-line" /> VISÃO GERAL
+            <span className="eyebrow-line" /> PAINEL DA CLÍNICA
           </span>
           <h1>
-            Olá, {user.name?.split(' ')[0] ?? 'por aí'}
+            Olá, {user.name?.split(' ')[0] ?? 'bem-vindo(a)'}
             <span className="brand-dot">.</span>
           </h1>
-          <p className="dashboard-lede">Sua rotina, com mais espaço para o que importa.</p>
+          <p className="dashboard-lede">Consultas e pacientes organizados em um só lugar.</p>
           <div className="welcome-card">
             <div className="welcome-text">
               <span className="welcome-kicker">
-                SEU CONSULTÓRIO, ORGANIZADO <span>✳</span>
+                ORGANIZAÇÃO DA CLÍNICA <span>✳</span>
               </span>
               <h2>
-                Um lugar tranquilo
+                Uma rotina mais clara
                 <br />
-                para organizar
+                para organizar as
                 <br />
-                <em>o que importa.</em>
+                <em>consultas.</em>
               </h2>
               <p>
-                Pacientes e sessões ficam reunidos em um espaço privado, pensado para facilitar sua
-                rotina.
+                Cadastros e agendamentos da Clínica Bornello ficam reunidos em uma área protegida.
               </p>
               <a href="/sessions">
-                Abrir minha agenda <span>↗</span>
+                Abrir agenda <span>↗</span>
               </a>
             </div>
             <div className="welcome-art">
@@ -79,10 +78,10 @@ export default async function DashboardPage() {
             </a>
             <a className="summary-card" href="/sessions">
               <span className="summary-symbol">◷</span>
-              <span className="summary-label">PRÓXIMAS SESSÕES</span>
+              <span className="summary-label">PRÓXIMAS CONSULTAS</span>
               <strong>{upcomingSessions.length}</strong>
               <small>
-                na agenda <i>↗</i>
+                agendadas <i>↗</i>
               </small>
             </a>
             <article className="summary-card secure-summary">
@@ -96,34 +95,31 @@ export default async function DashboardPage() {
           </div>
           <div className="section-heading next-heading">
             <div>
-              <span className="eyebrow">A SEGUNDA ETAPA</span>
-              <h2>Seu espaço está tomando forma.</h2>
+              <span className="eyebrow">ROTINA DA CLÍNICA</span>
+              <h2>O essencial, sempre à mão.</h2>
             </div>
-            <span className="phase-chip">
-              ETAPA 02 <b>●</b> 03
-            </span>
           </div>
           <div className="quick-links">
             <a href="/patients">
               <span>01</span>
               <div>
-                <strong>Organize os pacientes</strong>
-                <small>Cadastre e atualize informações protegidas.</small>
+                <strong>Cadastro de pacientes</strong>
+                <small>Consulte e atualize os dados de contato.</small>
               </div>
               <i>↗</i>
             </a>
             <a href="/sessions">
               <span>02</span>
               <div>
-                <strong>Cuide da agenda</strong>
-                <small>Agende horários e acompanhe o status de cada sessão.</small>
+                <strong>Agenda de consultas</strong>
+                <small>Agende horários e acompanhe as respostas.</small>
               </div>
               <i>↗</i>
             </a>
           </div>
           <footer className="dashboard-footer">
             <span>
-              FEITO COM CUIDADO <i>✳</i>
+              CLÍNICA BORNELLO <i>✳</i>
             </span>
             <span>SEUS DADOS PERTENCEM A VOCÊ.</span>
           </footer>

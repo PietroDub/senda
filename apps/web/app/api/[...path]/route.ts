@@ -9,11 +9,18 @@ async function forward(request: NextRequest, context: RouteContext) {
   const resource = path[0];
 
   if (resource === 'auth') {
-    if (path.length !== 2) return NextResponse.json({ message: 'Rota não encontrada.' }, { status: 404 });
+    if (path.length !== 2)
+      return NextResponse.json({ message: 'Rota não encontrada.' }, { status: 404 });
     const action = path[1];
     if (action === 'logout' && request.method === 'POST') {
       const response = NextResponse.json({ ok: true });
-      response.cookies.set(SESSION_COOKIE, '', { httpOnly: true, secure: process.env.NODE_ENV === 'production', sameSite: 'lax', path: '/', maxAge: 0 });
+      response.cookies.set(SESSION_COOKIE, '', {
+        httpOnly: true,
+        secure: process.env.NODE_ENV === 'production',
+        sameSite: 'lax',
+        path: '/',
+        maxAge: 0,
+      });
       return response;
     }
     if ((action === 'login' || action === 'register') && request.method === 'POST') {
@@ -29,10 +36,27 @@ async function forward(request: NextRequest, context: RouteContext) {
     if (action === 'session' && request.method === 'GET') {
       const token = await getSessionToken();
       if (!token) return NextResponse.json({ message: 'Não autenticado.' }, { status: 401 });
-      const upstream = await apiFetch('/auth/session', { headers: { authorization: `Bearer ${token}` } });
-      return NextResponse.json(await upstream.json().catch(() => null), { status: upstream.status });
+      const upstream = await apiFetch('/auth/session', {
+        headers: { authorization: `Bearer ${token}` },
+      });
+      return NextResponse.json(await upstream.json().catch(() => null), {
+        status: upstream.status,
+      });
     }
     return NextResponse.json({ message: 'Rota não encontrada.' }, { status: 404 });
+  }
+
+  if (
+    resource === 'session-actions' &&
+    path.length === 2 &&
+    ['GET', 'POST'].includes(request.method)
+  ) {
+    const clientIp = request.headers.get('x-forwarded-for')?.split(',')[0]?.trim();
+    const upstream = await apiFetch(`/session-actions/${encodeURIComponent(path[1])}`, {
+      method: request.method,
+      headers: clientIp ? { 'x-senda-client-ip': clientIp } : undefined,
+    });
+    return NextResponse.json(await upstream.json().catch(() => null), { status: upstream.status });
   }
 
   if (!['patients', 'sessions'].includes(resource) || path.length > 2) {

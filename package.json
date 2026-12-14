@@ -9,11 +9,14 @@
     "install:all": "npm install && npm install --prefix apps/api && npm install --prefix apps/web",
     "format": "prettier --write \"apps/api/src/**/*.ts\" \"apps/api/prisma/**/*.ts\" \"apps/web/**/*.{ts,tsx,css}\" \"*.{json,yml}\"",
     "dev": "concurrently -n API,WEB -c cyan,magenta \"npm:dev:api\" \"npm:dev:web\"",
+    "dev:infra": "node scripts/start-local-infra.mjs",
+    "dev:database": "node scripts/start-local-infra.mjs",
     "dev:api": "npm --prefix apps/api run start:dev",
     "dev:web": "npm --prefix apps/web run dev",
     "build": "npm --prefix apps/api run build && npm --prefix apps/web run build",
     "db:generate": "npm --prefix apps/api run prisma:generate",
     "db:push": "npm --prefix apps/api run prisma:push",
+    "db:backfill-reminders": "npm --prefix apps/api run prisma:backfill-reminders",
     "db:seed": "npm --prefix apps/api run prisma:seed"
   },
   "devDependencies": {

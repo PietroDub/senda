@@ -15,21 +15,21 @@ export default async function PatientsPage() {
       <AppSidebar userName={user.name} active="patients" />
       <section className="workspace-main">
         <header className="dashboard-top">
-          <span>SENDA&nbsp; / &nbsp;PACIENTES</span>
+          <span>BORNELLO&nbsp; / &nbsp;PACIENTES</span>
           <div>
             <span className="top-dot" /> DADOS PROTEGIDOS
           </div>
         </header>
         <div className="workspace-content">
           <span className="eyebrow">
-            <span className="eyebrow-line" /> UM CADASTRO POR VEZ
+            <span className="eyebrow-line" /> CADASTRO DE PACIENTES
           </span>
           <div className="workspace-title-row">
             <div>
               <h1>
                 Pacientes<span className="brand-dot">.</span>
               </h1>
-              <p>Uma lista reservada, para manter tudo o que importa ao alcance.</p>
+              <p>Dados de contato organizados para facilitar a rotina da clínica.</p>
             </div>
             <span className="page-index">
               01 <i>/</i> 02

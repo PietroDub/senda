@@ -1,8 +1,8 @@
 import type { Metadata } from 'next';
 import './globals.css';
 export const metadata: Metadata = {
-  title: 'senda — agenda com cuidado',
-  description: 'Um espaço tranquilo para cuidar da rotina do consultório.',
+  title: 'Clínica Bornello | Gestão de consultas',
+  description: 'Agenda e lembretes de consultas da Clínica Bornello.',
 };
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
